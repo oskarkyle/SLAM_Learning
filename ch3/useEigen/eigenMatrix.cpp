@@ -55,7 +55,7 @@ int main(int argc, char **argv) {
   // 但是在Eigen里你不能混合两种不同类型的矩阵，像这样是错的
   // Matrix<double, 2, 1> result_wrong_type = matrix_23 * v_3d;
   // 应该显式转换
-  Matrix<double, 2, 1> result = matrix_23.cast<double>() * v_3d;
+  Matrix<double, 2, 1> result = matrix_23.cast<double>() * v_3d; // matrix_23.cast<double>() 将matrix_23转换为double类型
   cout << "[1,2,3;4,5,6]*[3,2,1]=" << result.transpose() << endl;
 
   Matrix<float, 2, 1> result2 = matrix_23 * vd_3d;
@@ -71,7 +71,7 @@ int main(int argc, char **argv) {
   cout << "random matrix: \n" << matrix_33 << endl;
   cout << "transpose: \n" << matrix_33.transpose() << endl;      // 转置
   cout << "sum: " << matrix_33.sum() << endl;            // 各元素和
-  cout << "trace: " << matrix_33.trace() << endl;          // 迹
+  cout << "trace: " << matrix_33.trace() << endl;          // 迹，对角线和
   cout << "times 10: \n" << 10 * matrix_33 << endl;               // 数乘
   cout << "inverse: \n" << matrix_33.inverse() << endl;        // 逆
   cout << "det: " << matrix_33.determinant() << endl;    // 行列式

@@ -8,7 +8,7 @@ using namespace std;
 // path to trajectory file
 string trajectory_file = "./examples/trajectory.txt";
 
-void DrawTrajectory(vector<Isometry3d, Eigen::aligned_allocator<Isometry3d>>);
+void DrawTrajectory(vector<Isometry3d, Eigen::aligned_allocator<Isometry3d>>); // 声明函数
 
 int main(int argc, char **argv) {
     vector<Isometry3d, Eigen::aligned_allocator<Isometry3d>> poses;
@@ -21,8 +21,8 @@ int main(int argc, char **argv) {
     while (!fin.eof()) {
         double time, tx, ty, tz, qx, qy, qz, qw;
         fin >> time >> tx >> ty >> tz >> qx >> qy >> qz >> qw;
-        Isometry3d Twr(Quaterniond(qw, qx, qy, qz));
-        Twr.pretranslate(Vector3d(tx, ty, tz));
+        Isometry3d Twr(Quaterniond(qw, qx, qy, qz)); // 四元数构成旋转矩阵
+        Twr.pretranslate(Vector3d(tx, ty, tz)); // 左乘平移向量，最后得到的是变换矩阵
         poses.push_back(Twr);
     }
     cout << "read total" << poses.size() << "pose entries" << endl;
@@ -43,7 +43,7 @@ void DrawTrajectory(vector<Isometry3d, Eigen::aligned_allocator<Isometry3d>> pos
     pangolin::ProjectionMatrix(1024, 768, 500, 500, 512, 389, 0.1, 1000),
     pangolin::ModelViewLookAt(0, -0.1, -1.8, 0, 0, 0, 0.0, -1.0, 0.0)
     );
-
+    
     pangolin::View &d_cam = pangolin::CreateDisplay()
         .SetBounds(0.0, 1.0, 0.0, 1.0, -1024.0f / 768.0f)
         .SetHandler(new pangolin::Handler3D(s_cam));
